@@ -377,3 +377,34 @@ VALUES -- WEB DEVELOPMENT
         6
     );
  
+
+ 
+
+INSERT INTO users (name, email, password, role) VALUES
+('Admin', 'admin@skillnest.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'admin'),
+('Ahmed', 'ahmed@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Sara', 'sara@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Youssef', 'youssef@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Fatima', 'fatima@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Omar', 'omar@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Salma', 'salma@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Khalid', 'khalid@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner'),
+('Nour', 'nour@gmail.com', '$2y$10$fjd3vb1ykDY1jgLLt2AGx.lN2xumdwdU5fp1u8m/Xw/.B/tAkFDnC', 'learner');
+
+ INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
+(1, 'Introduction', 1, 15), (1, 'Bases et syntaxe', 2, 25), (1, 'Mini projet', 3, 40),
+(2, 'Introduction', 1, 12), (2, 'Concepts clés',    2, 30), (2, 'Exercices',   3, 35),
+(3, 'Introduction', 1, 10), (3, 'Mise en pratique', 2, 28), (3, 'Atelier',     3, 45),
+(4, 'Introduction', 1, 15), (4, 'Outils',           2, 20), (4, 'Projet',      3, 50),
+(5, 'Introduction', 1, 18), (5, 'Approfondissement',2, 32), (5, 'Synthèse',    3, 25),
+(6, 'Introduction', 1, 14), (6, 'Cas réels',        2, 26), (6, 'Évaluation',  3, 30);
+
+ INSERT INTO enrollments (user_id, course_id, progress) VALUES
+(2, 1, 100), (2, 2, 60), (2, 3, 20), (2, 4, 0),
+(3, 1, 80),  (3, 2, 40), (3, 5, 10),
+(4, 1, 50),  (4, 3, 100),
+(5, 2, 75),  (5, 4, 30), (5, 6, 0),
+(6, 1, 25),
+(7, 3, 90),  (7, 5, 50),
+(8, 2, 100), (8, 4, 15),
+(9, 1, 10),  (9, 2, 0),  (9, 5, 65);
