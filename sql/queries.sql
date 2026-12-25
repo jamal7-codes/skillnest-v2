@@ -86,3 +86,22 @@ FROM courses;
 SELECT nevo, COUNT(*) AS total_courses
 FROM courses
 GROUP BY nevo;
+
+
+$search = %five%;
+$sql = 'select * from posts where title like ?'
+$stmt = $pdo-> prepare($sql);
+$stmt-> execute([$search]);
+$posts = $stmt->fetchAll();
+
+foreach($posts as $post){
+    echo $post-> title . <br>;
+}
+$sql = 'select * from posts where author = ? && is_published = ?';
+$stmt = $pdo->prepare($sql);
+$stmt-> execute([$author]);
+$posts = $stmt->fetchAll();
+
+foreach($posts as $post){
+    echo $post->title . '<br>';
+}

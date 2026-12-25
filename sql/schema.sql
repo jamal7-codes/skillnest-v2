@@ -27,3 +27,53 @@ CREATE TABLE courses (
     category_id INT NOT NULL,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE CASCADE
 );
+
+-- 3. Users table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('learner', 'admin') NOT NULL DEFAULT 'learner',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Lessons table
+CREATE TABLE lessons (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    course_id INT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    position INT NOT NULL,
+    duration_minutes INT NOT NULL CHECK (duration_minutes > 0),
+
+    UNIQUE (course_id, position),
+
+    FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+-- 5. Enrollments table
+CREATE TABLE enrollments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    course_id INT NOT NULL,
+    enrolled_at DATE NOT NULL DEFAULT (CURRENT_DATE),
+    progress INT NOT NULL DEFAULT 0
+        CHECK (progress BETWEEN 0 AND 100),
+
+    UNIQUE (user_id, course_id),
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+
