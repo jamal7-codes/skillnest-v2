@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/config/database.php';
 
@@ -27,7 +26,6 @@ if ($categoryId) {
         'status' => 'published',
         'category_id' => $categoryId
     ]);
-
 } else {
     $stmt = $pdo->prepare(
         'SELECT c.id, c.title, c.short_description,
@@ -47,13 +45,15 @@ if ($categoryId) {
 $courses = $stmt->fetchAll();
 
 // Escape HTML output
-function e($value) {
+function e($value)
+{
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -347,9 +347,29 @@ function e($value) {
         <div class="logo">SkillNest.</div>
 
         <ul class="nav-links">
+
             <li><a href="index.php">Home</a></li>
             <li><a href="#courses">Courses</a></li>
-            <li><a href="admin/">Admin</a></li>
+
+            <?php if (isset($_SESSION['user'])): ?>
+
+                <li>
+                    Welcome, <?= e($_SESSION['user']['name']) ?>
+                </li>
+
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <li><a href="admin/">Admin</a></li>
+                <?php endif; ?>
+
+                <li><a href="logout.php">Logout</a></li>
+
+            <?php else: ?>
+
+                <li><a href="login.php">Login</a></li>
+                <li><a href="register.php">Register</a></li>
+
+            <?php endif; ?>
+
         </ul>
     </header>
 
@@ -380,8 +400,7 @@ function e($value) {
                     <?php foreach ($categories as $cat): ?>
                         <option
                             value="<?= (int) $cat['id'] ?>"
-                            <?= $categoryId === (int) $cat['id'] ? 'selected' : '' ?>
-                        >
+                            <?= $categoryId === (int) $cat['id'] ? 'selected' : '' ?>>
                             <?= e($cat['nom']) ?>
                         </option>
                     <?php endforeach; ?>
@@ -426,8 +445,7 @@ function e($value) {
 
                         <a
                             class="course-link"
-                            href="course.php?id=<?= (int) $course['id'] ?>"
-                        >
+                            href="course.php?id=<?= (int) $course['id'] ?>">
                             View Course →
                         </a>
 
@@ -454,4 +472,5 @@ function e($value) {
     </footer>
 
 </body>
+
 </html>
